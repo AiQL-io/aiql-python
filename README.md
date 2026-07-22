@@ -5,11 +5,19 @@
   </picture>
 </p>
 
+<p align="center">
+  <b>Python</b>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/AiQL-io/aiql-typescript">TypeScript</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/AiQL-io/aiql-react">React</a>
+</p>
+
 # AiQL Python SDK
 
-The [AiQL Python SDK](https://docs.aiql.io) (`aiql`) is a typed client for the AiQL API. Use it to manage workspaces, ingest documents, run queries, and call convert/split/shape/extract tools.
+The [AiQL Python SDK](https://docs.aiql.io/sdks/python) (`aiql`) is a typed client for the AiQL API. Use it to manage workspaces, ingest documents, run queries, and call convert/split/shape/extract tools.
 
-To learn more, check out the [Documentation](https://docs.aiql.io).
+To learn more, check out the [Documentation](https://docs.aiql.io/sdks/python).
 
 ## Installation
 
