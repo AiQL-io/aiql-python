@@ -87,20 +87,21 @@ class QuerySource(BaseModel):
 class Source(BaseModel):
     id: str
     filename: str | None = None
-    url: str
+    url: str | None = None
     title: str | None = None
     summary: str | None = None
     pages_count: int = 0
     chunks_count: int = 0
-    created_at: datetime | None = None
-
-
-class SourceDetail(Source):
     classes_count: int = 0
     object_properties_count: int = 0
     data_properties_count: int = 0
     nodes_count: int = 0
     relationships_count: int = 0
+    created_at: datetime | None = None
+
+
+class SourceDetail(Source):
+    pass
 
 
 class ChunkPage(BaseModel):
