@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from aiql._http import HttpClient
 from aiql._models import Page, Query, QuerySource
 
@@ -29,13 +31,32 @@ class QueriesResource:
         *,
         workspace_id: str | None = None,
         content: str,
+        parent_id: str | None = None,
+        mode: str | None = None,
+        visualize: bool | None = None,
+        interactive: bool | None = None,
+        context: dict[str, Any] | None = None,
+        tool_results: dict[str, Any] | None = None,
     ) -> Query:
         workspace_id = self._http.require_workspace_id(workspace_id)
+        body: dict[str, Any] = {"content": content}
+        if parent_id is not None:
+            body["parent_id"] = parent_id
+        if mode is not None:
+            body["mode"] = mode
+        if visualize is not None:
+            body["visualize"] = visualize
+        if interactive is not None:
+            body["interactive"] = interactive
+        if context is not None:
+            body["context"] = context
+        if tool_results is not None:
+            body["tool_results"] = tool_results
         data = self._http.request(
             "POST",
             "/queries",
             workspace_id=workspace_id,
-            json={"content": content},
+            json=body,
         )
         return Query.model_validate(data)
 
