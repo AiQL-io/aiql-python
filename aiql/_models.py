@@ -173,12 +173,19 @@ class UserRef(BaseModel):
     id: str
     name: str | None = None
     email: str | None = None
+    image: str | None = None
 
 
 class SourceRef(BaseModel):
     id: str
     title: str | None = None
     filename: str | None = None
+    size: int | None = None
+    total_pages: int | None = None
+    folder_name: str | None = None
+    summary: str | None = None
+    connector_type: str | None = None
+    connector_name: str | None = None
 
 
 class ChangeResponse(BaseModel):
