@@ -9,6 +9,7 @@ from aiql._models import (
     SourceElement,
     SourceGraph,
     SourcePage,
+    Workspace,
 )
 
 
@@ -98,3 +99,42 @@ class SourcesResource:
             workspace_id=workspace_id,
         )
         return [SourceElement.model_validate(item) for item in data]
+
+    def workspaces(self, id: str, *, workspace_id: str | None = None) -> list[Workspace]:
+        workspace_id = self._http.require_workspace_id(workspace_id)
+        data = self._http.request(
+            "GET",
+            f"/sources/{id}/workspaces",
+            workspace_id=workspace_id,
+        )
+        return [Workspace.model_validate(item) for item in data]
+
+    def add_to_workspace(
+        self,
+        id: str,
+        target_workspace_id: str,
+        *,
+        workspace_id: str | None = None,
+    ) -> Workspace:
+        workspace_id = self._http.require_workspace_id(workspace_id)
+        data = self._http.request(
+            "POST",
+            f"/sources/{id}/workspaces",
+            workspace_id=workspace_id,
+            json={"workspace_id": target_workspace_id},
+        )
+        return Workspace.model_validate(data)
+
+    def remove_from_workspace(
+        self,
+        id: str,
+        target_workspace_id: str,
+        *,
+        workspace_id: str | None = None,
+    ) -> None:
+        workspace_id = self._http.require_workspace_id(workspace_id)
+        self._http.request(
+            "DELETE",
+            f"/sources/{id}/workspaces/{target_workspace_id}",
+            workspace_id=workspace_id,
+        )

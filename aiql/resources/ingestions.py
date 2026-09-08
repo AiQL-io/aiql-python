@@ -93,12 +93,19 @@ class IngestionsResource:
         )
         return Ingestion.model_validate(data)
 
-    def delete(self, id: str, *, workspace_id: str | None = None) -> None:
+    def delete(
+        self,
+        id: str,
+        *,
+        workspace_id: str | None = None,
+        force: bool = False,
+    ) -> None:
         workspace_id = self._http.require_workspace_id(workspace_id)
         self._http.request(
             "DELETE",
             f"/ingestions/{id}",
             workspace_id=workspace_id,
+            params={"force": True} if force else None,
         )
 
     def cancel(self, id: str, *, workspace_id: str | None = None) -> Ingestion:
