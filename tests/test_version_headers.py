@@ -53,7 +53,7 @@ def test_per_request_version_override(client_factory, router) -> None:
 def test_workspace_header_from_env_and_override(monkeypatch, router) -> None:
     monkeypatch.setenv("AIQL_API_KEY", "env-key")
     monkeypatch.setenv("AIQL_WORKSPACE", "ws_env")
-    monkeypatch.setenv("AIQL_BASE_URL", "https://aiql-gateway.vercel.app/v2")
+    monkeypatch.setenv("AIQL_BASE_URL", "https://api.aiql.io/v2")
 
     @router.route("GET", "/slices")
     def slices(request: httpx.Request) -> httpx.Response:
@@ -63,5 +63,5 @@ def test_workspace_header_from_env_and_override(monkeypatch, router) -> None:
 
     transport = httpx.MockTransport(router.handler)
     client = AiQL(http_client=httpx.Client(transport=transport))
-    assert client._http.base_url == "https://aiql-gateway.vercel.app/v2"
+    assert client._http.base_url == "https://api.aiql.io/v2"
     client.slices.list(workspace="ws_override")

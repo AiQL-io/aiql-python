@@ -42,14 +42,14 @@ Defaults:
 | Setting | Source |
 |---------|--------|
 | `api_key` | argument or `AIQL_API_KEY` |
-| `base_url` | argument, `AIQL_BASE_URL`, or `https://aiql-gateway.vercel.app/v2` |
+| `base_url` | argument, `AIQL_BASE_URL`, or `https://api.aiql.io/v2` |
 | `workspace` | argument or `AIQL_WORKSPACE` → `AiQL-Workspace` header |
 | `version` | argument (default `2026-12-13`) → `AiQL-Version` header |
 
 ```python
 client = AiQL(
     api_key="...",
-    base_url="https://aiql-gateway.vercel.app/v2",
+    base_url="https://api.aiql.io/v2",
     workspace="ws_3a1b",
     version="2026-12-13",
 )
