@@ -14,7 +14,7 @@ import httpx
 from aiql._exceptions import APIConnectionError, error_from_response
 from aiql._types import RequestOptions
 
-DEFAULT_BASE_URL = "https://aiql-gateway.vercel.app/v2"
+DEFAULT_BASE_URL = "https://api.aiql.io/v2"
 DEFAULT_VERSION = "2026-12-13"
 DEFAULT_MAX_RETRIES = 3
 MAX_RETRY_WAIT = 30.0
